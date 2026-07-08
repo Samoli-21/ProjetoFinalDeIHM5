@@ -1,0 +1,262 @@
+/* ================================
+   EP Serviços de Excelência
+   Login Page Styles
+   ================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #F6E1F0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 900px;
+  min-height: 620px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+}
+
+/* ================================
+   PAINEL ESQUERDO
+   ================================ */
+
+.panel-left {
+  background: linear-gradient(145deg, #8B2A6B 0%, #5C1449 50%, #3A0D2E 100%);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* FIX: era "#C651A3(255,255,255,0.04)" — valor CSS inválido */
+.panel-left::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.panel-left::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.brand {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 14px;
+}
+
+.brand-logo {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.25);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; color: #fff; font-weight: 600;
+  letter-spacing: -0.5px; line-height: 1.1;
+}
+
+.brand-tag {
+  font-size: 0.7rem; color: rgba(255,255,255,0.55);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-top: 3px; font-weight: 300;
+}
+
+.left-content { position: relative; z-index: 1; }
+
+.left-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem; color: #fff; line-height: 1.35; margin-bottom: 0.75rem;
+}
+
+.left-desc {
+  font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.7; font-weight: 300;
+}
+
+.trust-badges { display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1; }
+
+.badge {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.8rem; color: rgba(255,255,255,0.7); font-weight: 300;
+}
+
+.badge-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+.badge-dot svg {
+  width: 14px; height: 14px;
+  stroke: rgba(255,255,255,0.8); fill: none; stroke-width: 2;
+}
+
+.back-link {
+  position: relative; z-index: 1;
+  font-size: 0.78rem; color: rgba(255,255,255,0.6);
+  text-decoration: none; transition: color 0.2s;
+}
+.back-link:hover { color: white; }
+
+/* ================================
+   PAINEL DIREITO
+   ================================ */
+
+.panel-right {
+  background: #faf8f5;
+  padding: 2.25rem 2.75rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+
+.form-header { margin-bottom: 1.5rem; display: flex; align-items: center; gap: 14px; }
+
+.form-logo {
+  width: 52px; height: 52px; border-radius: 50%;
+  object-fit: cover; flex-shrink: 0; display: none;
+}
+
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; color: #1a0e1e; font-weight: 600; margin-bottom: 0.2rem;
+}
+
+.form-subtitle { font-size: 0.8rem; color: #7a6a78; font-weight: 300; }
+
+/* Form groups */
+.form-group { margin-bottom: 0.9rem; }
+
+.form-label {
+  display: block; font-size: 0.72rem; font-weight: 500; color: #3a2a38;
+  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.4rem;
+}
+
+.input-wrap { position: relative; }
+
+.input-wrap svg.icon {
+  position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+  width: 15px; height: 15px; stroke: #b89eb5; fill: none; stroke-width: 1.75;
+  pointer-events: none;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 1.5px solid #e4d8e1;
+  border-radius: 10px;
+  font-size: 0.87rem;
+  font-family: 'DM Sans', sans-serif;
+  color: #1a0e1e;
+  background: #fff;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  outline: none;
+}
+.form-input:focus { border-color: #8B2A6B; box-shadow: 0 0 0 3px rgba(139,42,107,0.1); }
+.form-input::placeholder { color: #c4b0c0; font-weight: 300; }
+
+.toggle-pass {
+  position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; padding: 4px;
+  color: #b89eb5; display: flex; align-items: center; transition: color 0.15s;
+}
+.toggle-pass:hover { color: #8B2A6B; }
+.toggle-pass svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.75; }
+
+/* Options */
+.form-options {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.1rem; margin-top: -0.1rem;
+}
+
+.check-label {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.78rem; color: #7a6a78; cursor: pointer; user-select: none;
+}
+.check-label input[type="checkbox"] { display: none; }
+
+.custom-check {
+  width: 15px; height: 15px; border: 1.5px solid #c4b0c0; border-radius: 4px;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: all 0.18s; background: #fff;
+}
+.check-label input:checked ~ .custom-check { background: #8B2A6B; border-color: #8B2A6B; }
+.check-label input:checked ~ .custom-check::after {
+  content: ''; width: 4px; height: 6px; border: solid #fff;
+  border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin-bottom: 1px;
+}
+
+.forgot { font-size: 0.77rem; color: #8B2A6B; font-weight: 500; text-decoration: none; transition: opacity 0.15s; }
+.forgot:hover { opacity: 0.7; }
+
+/* Buttons */
+.btn-primary {
+  width: 100%; padding: 0.82rem;
+  background: #8B2A6B; color: #fff; border: none; border-radius: 10px;
+  font-size: 0.88rem; font-weight: 500; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: background 0.18s, transform 0.1s;
+  margin-bottom: 1.1rem;
+}
+.btn-primary:hover { background: #721f57; }
+.btn-primary:active { transform: scale(0.99); }
+
+/* Divider */
+.divider { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.85rem; }
+.divider-line { flex: 1; height: 1px; background: #e4d8e1; }
+.divider span { font-size: 0.7rem; color: #b89eb5; font-weight: 300; letter-spacing: 0.04em; white-space: nowrap; }
+
+/* Social */
+.social-row { display: flex; gap: 0.65rem; margin-bottom: 1.25rem; }
+
+.btn-social {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 0.65rem 0.75rem; border: 1.5px solid #e4d8e1; border-radius: 10px;
+  background: #fff; font-size: 0.78rem; font-weight: 500;
+  font-family: 'DM Sans', sans-serif; color: #3a2a38; cursor: pointer;
+  transition: border-color 0.18s, background 0.18s;
+}
+.btn-social:hover { border-color: #c4b0c0; background: #fdf7fc; }
+.btn-social svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+/* Register link */
+.signup-cta { text-align: center; font-size: 0.78rem; color: #7a6a78; font-weight: 300; }
+.signup-cta a { color: #8B2A6B; font-weight: 500; text-decoration: none; }
+.signup-cta a:hover { text-decoration: underline; }
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+
+@media (max-width: 650px) {
+  body { padding: 1rem; align-items: flex-start; }
+  .page { grid-template-columns: 1fr; border-radius: 16px; min-height: auto; }
+  .panel-left { display: none; }
+  .panel-right { padding: 2rem 1.5rem; }
+  .form-logo { display: block; }
+  .social-row { flex-direction: column; }
+}
+
+@media (max-width: 400px) {
+  .panel-right { padding: 1.5rem 1.25rem; }
+  .form-options { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+}
